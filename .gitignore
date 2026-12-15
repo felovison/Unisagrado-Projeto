@@ -1,3 +1,10 @@
+
+
+# SECOD: dados pessoais e chaves NUNCA sobem
+*.xlsx
+*.csv
+.env
+
 # Logs
 logs
 *.log
