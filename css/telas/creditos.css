@@ -1,0 +1,29 @@
+.creditos {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: var(--espaco-grande);
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-cartao);
+  text-align: center;
+}
+
+.creditos-logo { width: 100%; max-width: 360px; height: auto; }
+
+.creditos h1 { font-family: var(--fonte-titulo); }
+
+.creditos-evento { color: var(--cor-texto-suave); }
+
+.creditos h2 {
+  margin-top: var(--espaco-grande);
+  font-size: var(--texto-normal);
+  color: var(--cor-primaria);
+}
+
+.creditos ul { list-style: none; margin: 0; padding: 0; line-height: 1.8; }
+
+.creditos li span {
+  display: block;
+  font-size: var(--texto-pequeno);
+  color: var(--cor-texto-suave);
+}
