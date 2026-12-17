@@ -1,1 +1,3 @@
-console.log('início carregou');
+import { montarLayout } from '../layout.js';
+
+montarLayout('inicio');

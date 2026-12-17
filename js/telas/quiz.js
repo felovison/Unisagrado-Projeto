@@ -1,1 +1,3 @@
-console.log('Quiz carregou');
+import { montarLayout } from '../layout.js';
+
+montarLayout('quiz');

@@ -1,1 +1,3 @@
-console.log('mural carregou');
+import { montarLayout } from '../layout.js';
+
+montarLayout('mural');

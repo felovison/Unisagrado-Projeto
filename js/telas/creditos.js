@@ -1,1 +1,3 @@
-console.log('Créditos carregou');
+import { montarLayout } from '../layout.js';
+
+montarLayout('creditos');

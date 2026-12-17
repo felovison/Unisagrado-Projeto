@@ -1,1 +1,3 @@
-console.log('Ranking carregou');
+import { montarLayout } from '../layout.js';
+
+montarLayout('ranking');
