@@ -1,0 +1,11 @@
+.vitrine-item { margin-bottom: var(--espaco-medio); }
+.vitrine-item h2 { margin-top: 0; font-size: var(--texto-normal); }
+
+.vitrine-item pre {
+  margin: var(--espaco-medio) 0 0;
+  padding: var(--espaco-medio);
+  background: var(--cor-fundo);
+  border-radius: var(--raio);
+  font-size: var(--texto-pequeno);
+  overflow-x: auto;
+}

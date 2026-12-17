@@ -6,11 +6,58 @@
    <title>Componentes | SECOD 2027</title>
    <link rel="stylesheet" href="css/tokens.css">
    <link rel="stylesheet" href="css/base.css">
+   <link rel="stylesheet" href="css/telas/componentes.css">
 </head>
 
 <body>
    <div id="layout"></div>
-   <main id="conteudo"></main>
+   <main id="conteudo">
+  <h1>Componentes</h1>
+  <p>Vitrine da equipe: veja a peça, copie o código e use na sua tela.</p>
+
+  <section class="cartao vitrine-item">
+    <h2>Botão principal</h2>
+    <button class="botao">Responder</button>
+    <pre><code>&lt;button class="botao"&gt;Responder&lt;/button&gt;</code></pre>
+  </section>
+
+  <section class="cartao vitrine-item">
+    <h2>Botão secundário</h2>
+    <button class="botao botao-secundario">Cancelar</button>
+    <pre><code>&lt;button class="botao botao-secundario"&gt;Cancelar&lt;/button&gt;</code></pre>
+  </section>
+
+  <section class="cartao vitrine-item">
+    <h2>Botão desativado</h2>
+    <button class="botao" disabled>Enviando...</button>
+    <pre><code>&lt;button class="botao" disabled&gt;Enviando...&lt;/button&gt;</code></pre>
+  </section>
+
+  <section class="cartao vitrine-item">
+    <h2>Abas</h2>
+    <div class="abas">
+      <button class="aba aba-ativa">Dia 1</button>
+      <button class="aba">Dia 2</button>
+      <button class="aba">Dia 3</button>
+    </div>
+    <pre><code>&lt;div class="abas"&gt;
+  &lt;button class="aba aba-ativa"&gt;Dia 1&lt;/button&gt;
+  &lt;button class="aba"&gt;Dia 2&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+  </section>
+
+  <section class="cartao vitrine-item">
+    <h2>Selo</h2>
+    <span class="selo">3</span>
+    <pre><code>&lt;span class="selo"&gt;3&lt;/span&gt;</code></pre>
+  </section>
+
+  <section class="cartao vitrine-item">
+    <h2>Cartão</h2>
+    <p>Esta caixa branca é um cartão.</p>
+    <pre><code>&lt;section class="cartao"&gt;...&lt;/section&gt;</code></pre>
+  </section>
+</main>
    <script type="module" src="js/telas/componentes.js"></script>
 
 </body>
