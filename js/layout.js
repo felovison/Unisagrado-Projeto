@@ -46,8 +46,7 @@ export function montarLayout(paginaAtual) {
 
   botaoMenu.addEventListener('click', function () {
     const aberto = document.body.classList.toggle('menu-aberto'); 
-    botaoMenu.setAttribute('aria-expanded', String(aberto));         // TODO 2: aberto, em texto
-  });
+    botaoMenu.setAttribute('aria-expanded', String(aberto));
 
   topo.appendChild(botaoMenu);
 
