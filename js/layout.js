@@ -12,18 +12,19 @@ const paginas = [
 export function montarLayout(paginaAtual) {
   const areaLayout = document.querySelector('#layout');
 
-  // Cabeçalho
-  const cabecalho = document.createElement('header');
-  cabecalho.textContent = 'SECOD 2027';
-  areaLayout.appendChild(cabecalho);
-
-  // Menu: um link para cada página da lista
+  // ---------- Menu lateral, com o logo no topo ----------
   const menu = document.createElement('nav');
+  menu.className = 'layout-menu';
+
+  const logo = document.createElement('div');
+  logo.className = 'layout-logo';
+  logo.textContent = 'SECOD';
+  menu.appendChild(logo);
 
   paginas.forEach(function (pagina) {
     const link = document.createElement('a');
-    link.href = pagina.arquivo;          
-    link.textContent = pagina.nome;   
+    link.href = pagina.arquivo;
+    link.textContent = pagina.nome;
 
     if (pagina.id === paginaAtual) {
       link.setAttribute('aria-current', 'page');
@@ -32,5 +33,36 @@ export function montarLayout(paginaAtual) {
     menu.appendChild(link);
   });
 
+  // ---------- Barra do topo: nome da tela e espaço dos pontos ----------
+  const topo = document.createElement('header');
+  topo.className = 'layout-topo';
+
+  // Botão ☰: só aparece no celular (o CSS decide)
+  const botaoMenu = document.createElement('button');
+  botaoMenu.className = 'layout-botao-menu';
+  botaoMenu.textContent = '☰';
+  botaoMenu.setAttribute('aria-label', 'Abrir menu');
+  botaoMenu.setAttribute('aria-expanded', 'false');
+
+  botaoMenu.addEventListener('click', function () {
+    const aberto = document.body.classList.toggle('menu-aberto'); 
+    botaoMenu.setAttribute('aria-expanded', String(aberto));         // TODO 2: aberto, em texto
+  });
+
+  topo.appendChild(botaoMenu);
+
+  const titulo = document.createElement('span');
+  titulo.className = 'layout-titulo';
+  const atual = paginas.find(function (pagina) {
+    return pagina.id === paginaAtual;
+  });
+  titulo.textContent = atual ? atual.nome : document.title.split(' |')[0];
+  topo.appendChild(titulo);
+
+  const pontos = document.createElement('span');
+  pontos.id = 'pontos-topo'; // contrato: a frente Ranking preenche
+  topo.appendChild(pontos);
+
   areaLayout.appendChild(menu);
+  areaLayout.appendChild(topo);
 }
