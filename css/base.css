@@ -166,6 +166,7 @@ body {
 
 /* O botão ☰ fica escondido no computador */
 .layout-botao-menu { display: none; }
+.layout-fundo { display: none; }
 
 /* ================= CELULAR (até 768px de largura) ================= */
 @media (max-width: 768px) {
@@ -177,7 +178,8 @@ body {
   }
 
   .layout-botao-menu {
-    display: block;             
+    display: block;     
+    padding: 4px 10px;        
     font-size: 1.25rem;
     background: none;
     border: 1px solid var(--cor-borda);
@@ -200,6 +202,13 @@ body {
   body.menu-aberto .layout-menu {
     transform: translateX(0);            
     box-shadow: 0 0 40px rgba(0, 0, 0, 0.2);
+  }
+  body.menu-aberto .layout-fundo {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 9;
+    background: rgba(0, 0, 0, 0.4);
   }
 
   #conteudo { padding: var(--espaco-medio); }
