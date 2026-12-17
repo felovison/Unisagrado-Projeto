@@ -1,1 +1,3 @@
-console.log('Perfil carregou');
+import { montarLayout } from '../layout.js';
+
+montarLayout('perfil');

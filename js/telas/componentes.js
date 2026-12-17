@@ -1,1 +1,3 @@
-console.log('Componentes carregou');
+import { montarLayout } from '../layout.js';
+
+montarLayout('componentes');

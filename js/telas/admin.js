@@ -1,1 +1,3 @@
-console.log('Admin carregou');
+import { montarLayout } from '../layout.js';
+
+montarLayout('admin');
