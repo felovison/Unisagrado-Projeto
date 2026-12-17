@@ -1,0 +1,17 @@
+/* O body normal é uma grade com menu; aqui não tem menu, então centraliza o cartão */
+body.erro-pagina {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--espaco-medio);
+}
+
+.erro-cartao { max-width: 420px; text-align: center; }
+
+.erro-codigo {
+  margin: 0;
+  font-family: var(--fonte-titulo);
+  font-size: 4rem;
+  font-weight: 800;
+  color: var(--cor-primaria);
+}
