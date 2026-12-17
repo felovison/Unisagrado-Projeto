@@ -80,7 +80,8 @@ body {
 /* ================= CONTEÚDO ================= */
 #conteudo {
   grid-area: conteudo;
-  padding: var(--espaco-grande);                    
+  padding: var(--espaco-grande);
+  min-width: 0;
 }
 
 /* ================= PEÇAS COMUNS (use em qualquer tela) ================= */
