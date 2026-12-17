@@ -1,1 +1,128 @@
-[aria-current="page"] { font-weight: bold; }
+/* ================= BASE ================= */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  font-family: var(--fonte);
+
+  /* A grade da página: menu à esquerda; topo e conteúdo à direita */
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    "menu topo"
+    "menu conteudo";
+}
+
+/* A div #layout "some" e os filhos dela (menu e topo) entram direto na grade */
+#layout { display: contents; }
+
+/* ================= MENU LATERAL ================= */
+.layout-menu {
+  grid-area: menu;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: var(--espaco-grande) var(--espaco-medio);
+  background: var(--cor-superficie);                 
+  border-right: 1px solid var(--cor-borda);     
+}
+
+.layout-logo {
+  font-family: var(--fonte-titulo);
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--cor-primaria);
+  padding: 0 12px;
+  margin-bottom: var(--espaco-grande);
+}
+
+.layout-menu a {
+  padding: 10px 12px;
+  border-radius: var(--raio);
+  color: var(--cor-texto-suave);
+  font-size: var(--texto-pequeno);
+  text-decoration: none;
+}
+
+.layout-menu a:hover { background: var(--cor-fundo); }
+
+.layout-menu a[aria-current="page"] {
+  background: var(--cor-primaria-suave);                 
+  color: var(--cor-primaria);                      
+  font-weight: 700;
+}
+
+/* ================= BARRA DO TOPO ================= */
+.layout-topo {
+  grid-area: topo;
+  display: flex;
+  justify-content: flex-start;
+  gap: var(--espaco-medio);
+  align-items: center;
+  padding: var(--espaco-medio) var(--espaco-grande);
+  background: var(--cor-superficie);
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.layout-titulo {
+  font-family: var(--fonte-titulo);
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+/* ================= CONTEÚDO ================= */
+#conteudo {
+  grid-area: conteudo;
+  padding: var(--espaco-grande);                    
+}
+
+/* Os pontos ficam sempre na ponta direita do topo */
+#pontos-topo { margin-left: auto; }
+
+/* O botão ☰ fica escondido no computador */
+.layout-botao-menu { display: none; }
+
+/* ================= CELULAR (até 768px de largura) ================= */
+@media (max-width: 768px) {
+  body {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "topo"
+      "conteudo";
+  }
+
+  .layout-botao-menu {
+    display: block;             
+    font-size: 1.25rem;
+    background: none;
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio);
+    cursor: pointer;
+  }
+
+  /* O menu vira uma gaveta: fica fora da tela, à esquerda */
+  .layout-menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 10;
+    width: 240px;
+    transform: translateX(-100%);
+    transition: transform 0.2s;
+  }
+
+  /* Com o menu aberto, a gaveta volta para dentro da tela */
+  body.menu-aberto .layout-menu {
+    transform: translateX(0);            /* TODO 4: deslocar ZERO para o lado */
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.2);
+  }
+
+  #conteudo { padding: var(--espaco-medio); }
+}

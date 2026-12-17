@@ -1,0 +1,44 @@
+/* As duas fontes do Figma (DM Sans no texto, Manrope nos títulos), vindas do Google Fonts.
+   O @import precisa ser a PRIMEIRA linha do arquivo. */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@600;700;800&display=swap');
+
+/* =========================================================
+   TOKENS DA SECOD 2027
+   Regra: as telas usam SEMPRE var(--nome), nunca a cor escrita à mão.
+   Pode mudar o VALOR; o NOME nunca muda depois de combinado.
+   Valores tirados do protótipo do Figma Make (variáveis --red, --ink,
+   --muted, --line, --soft e --gold do código dele).
+   ========================================================= */
+
+:root {
+  /* ---------- Cores ---------- */
+  --cor-primaria: #D71920;          /* o vermelho: botões principais, aba ativa, destaques */
+  --cor-primaria-escura: #B3141A;   /* vermelho mais escuro: botão com o mouse em cima */
+  --cor-primaria-suave: #FFF0F1;    /* rosinha: fundo do item ativo do menu */
+  --cor-fundo: #F6F6F7;             /* fundo da página */
+  --cor-superficie: #FFFFFF;        /* fundo dos cartões e do menu */
+  --cor-texto: #171719;             /* texto principal */
+  --cor-texto-suave: #6D6D73;       /* legendas, datas, textos secundários */
+  --cor-borda: #E8E8EB;             /* linhas e bordas finas */
+  --cor-destaque: #E3A327;          /* dourado: pódio do ranking, conquistas */
+  --cor-sucesso: #1F9D55;           /* resposta certa, mensagem de sucesso (não existe no Figma) */
+  --cor-erro: #B42318;              /* resposta errada, mensagem de erro (não existe no Figma) */
+
+  /* ---------- Fontes ---------- */
+  --fonte: 'DM Sans', sans-serif;          /* texto em geral; sans-serif é a reserva */
+  --fonte-titulo: 'Manrope', sans-serif;   /* títulos ("Bom dia, Lucas.", nomes das telas) */
+
+  /* ---------- Tamanhos de texto ---------- */
+  --texto-pequeno: 0.875rem;   /* 14px */
+  --texto-normal: 1rem;        /* 16px */
+  --texto-titulo: 2.25rem;     /* 36px: títulos das telas */
+
+  /* ---------- Espaços ---------- */
+  --espaco-pequeno: 0.5rem;    /* 8px */
+  --espaco-medio: 1rem;        /* 16px */
+  --espaco-grande: 1.5rem;     /* 24px */
+
+  /* ---------- Cantos arredondados ---------- */
+  --raio: 10px;                /* botões, campos e item do menu */
+  --raio-cartao: 16px;         /* cartões (caixas brancas) */
+}
