@@ -10,7 +10,7 @@ body {
 
   /* A grade da página: menu à esquerda; topo e conteúdo à direita */
   display: grid;
-  grid-template-columns: 240px 1fr;
+  grid-template-columns: 240px minmax(0, 1fr);
   grid-template-rows: auto 1fr;
   grid-template-areas:
     "menu topo"
@@ -207,7 +207,7 @@ body {
 /* ================= CELULAR (até 768px de largura) ================= */
 @media (max-width: 768px) {
   body {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
       "topo"
       "conteudo";
