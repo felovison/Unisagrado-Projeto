@@ -1,10 +1,6 @@
 .creditos {
   max-width: 640px;
   margin: 0 auto;
-  padding: var(--espaco-grande);
-  background: var(--cor-superficie);
-  border: 1px solid var(--cor-borda);
-  border-radius: var(--raio-cartao);
   text-align: center;
 }
 
