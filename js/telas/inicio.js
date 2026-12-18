@@ -1,16 +1,10 @@
 import { montarLayout } from '../layout.js';
+import { buscarDias, hojeEmBrasilia } from '../eventos.js';
+
 
 montarLayout('inicio');
 
-// Os 6 dias do evento
-const dias = [
-  { id: '2027-01-20', nome: 'Dia 1', data: '20/01' },
-  { id: '2027-01-21', nome: 'Dia 2', data: '21/01' },
-  { id: '2027-01-22', nome: 'Dia 3', data: '22/01' },
-  { id: '2027-01-23', nome: 'Dia 4', data: '23/01' },
-  { id: '2027-01-24', nome: 'Dia 5', data: '24/01' },
-  { id: '2027-01-25', nome: 'Dia 6', data: '25/01' },
-];
+const dias = await buscarDias();
 
 // Programação DE TESTE. Na Sprint 2, estes itens vêm da tabela "cronograma" do banco.
 const programacao = [
@@ -77,5 +71,8 @@ dias.forEach(function (dia) {
   areaAbas.appendChild(aba);
 });
 
-// Ao abrir a página, mostra o primeiro dia
-mostrarDia(dias[0].id);
+// Abre na aba de hoje (durante o evento); fora do evento, abre no Dia 1
+const diaDeHoje = dias.find(function (dia) {
+  return dia.id === hojeEmBrasilia();
+});
+mostrarDia(diaDeHoje ? diaDeHoje.id : dias[0].id);
