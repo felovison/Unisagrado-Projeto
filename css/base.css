@@ -162,6 +162,41 @@ body {
   font-weight: 700;
 }
 
+/* Campo de formulário: rótulo em cima, caixa embaixo */
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: var(--espaco-medio);
+}
+.campo label { font-size: var(--texto-pequeno); font-weight: 700; }
+.campo input,
+.campo select,
+.campo textarea {
+  padding: 10px 12px;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  background: var(--cor-superficie);
+  color: var(--cor-texto);
+  font: inherit;
+}
+
+/* Avisos: sempre junto com .aviso → class="aviso aviso-erro" */
+.aviso {
+  padding: var(--espaco-medio);
+  border: 1px solid currentColor;
+  border-radius: var(--raio);
+  font-size: var(--texto-pequeno);
+}
+.aviso-sucesso { color: var(--cor-sucesso); background: var(--cor-sucesso-suave); }
+.aviso-erro    { color: var(--cor-erro);             background: var(--cor-erro-suave); }   
+
+/* Foco do teclado: quem navega com Tab vê onde está */
+:focus-visible {
+  outline: 2px solid var(--cor-primaria);            
+  outline-offset: 2px;
+}
+
 /* Os pontos ficam sempre na ponta direita do topo */
 #pontos-topo { margin-left: auto; }
 

@@ -23,6 +23,8 @@
   --cor-destaque: #E3A327;          /* dourado: pódio do ranking, conquistas */
   --cor-sucesso: #1F9D55;           /* resposta certa, mensagem de sucesso (não existe no Figma) */
   --cor-erro: #B42318;              /* resposta errada, mensagem de erro (não existe no Figma) */
+  --cor-sucesso-suave: #EAF7EF;  /* fundo do aviso de sucesso */
+  --cor-erro-suave: #FDECEA;     /* fundo do aviso de erro */
 
   /* ---------- Fontes ---------- */
   --fonte: 'DM Sans', sans-serif;          /* texto em geral; sans-serif é a reserva */
