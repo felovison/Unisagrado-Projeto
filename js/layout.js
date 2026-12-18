@@ -65,12 +65,22 @@ export function montarLayout(paginaAtual) {
   areaLayout.appendChild(menu);
   areaLayout.appendChild(topo);
   
-    // Fundo escuro atrás da gaveta: tocar nele fecha o menu
-  const fundo = document.createElement('div');
-  fundo.className = 'layout-fundo';
-  fundo.addEventListener('click', function () {
+  // Fecha o menu do celular (usado pelo fundo escuro e pela tecla Esc)
+  function fecharMenu() {
     document.body.classList.remove('menu-aberto');
     botaoMenu.setAttribute('aria-expanded', 'false');
-  });
+  }
+
+  // Fundo escuro atrás da gaveta: tocar nele fecha o menu
+  const fundo = document.createElement('div');
+  fundo.className = 'layout-fundo';
+  fundo.addEventListener('click', fecharMenu);
   areaLayout.appendChild(fundo);
+
+  // Tecla Esc também fecha
+  document.addEventListener('keydown', function (evento) {
+    if (evento.key === 'Escape') {      
+      fecharMenu();
+    }
+  });
 }
